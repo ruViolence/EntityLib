@@ -7,6 +7,7 @@ group = "me.tofaa.entitylib"
 description = rootProject.name
 
 fun getVersionMeta(includeHash: Boolean): String {
+    return "CUSTOM-SNAPSHOT"
     if (!snapshot) {
         return ""
     }

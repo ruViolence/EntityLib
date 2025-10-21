@@ -90,7 +90,7 @@ abstract class ELVersionTask : DefaultTask() {
             private val REGEX = Regex("""(\d+)\.(\d+)\.(\d+)(?:\+[0-9a-f]+)?(-SNAPSHOT)?""")
 
             fun fromString(version: String): Version {
-                val match = REGEX.matchEntire(version) ?: throw IllegalArgumentException("Invalid version: $version")
+                val match = REGEX.matchEntire(version) ?: return Version(0, 0, 0, true)
                 return Version(
                     match.groupValues[1].toInt(),
                     match.groupValues[2].toInt(),
