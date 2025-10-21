@@ -114,4 +114,15 @@ public class Metadata {
         return new WrapperPlayServerEntityMetadata(entityId, getEntries());
     }
 
+    public @Nullable WrapperPlayServerEntityMetadata createPacketDirty() {
+        List<EntityData<?>> dirtyEntries;
+        synchronized (notNotifiedChanges) {
+            if (notNotifiedChanges.isEmpty()) {
+                return null;
+            }
+            dirtyEntries = new ArrayList<>(notNotifiedChanges.values());
+            notNotifiedChanges.clear();
+        }
+        return new WrapperPlayServerEntityMetadata(entityId, Collections.unmodifiableList(dirtyEntries));
+    }
 }

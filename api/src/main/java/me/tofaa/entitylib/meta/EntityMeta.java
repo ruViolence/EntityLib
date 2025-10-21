@@ -200,6 +200,10 @@ public class EntityMeta implements EntityMetadataProvider {
         return metadata.createPacket();
     }
 
+    public @Nullable WrapperPlayServerEntityMetadata createPacketDirty() {
+        return metadata.createPacketDirty();
+    }
+
     protected static void isVersionNewer(ServerVersion version) {
         if (EntityLib.getOptionalApi().isPresent()) {
             if (!EntityLib.getApi().getPacketEvents().getServerManager().getVersion().is(VersionComparison.NEWER_THAN, version)) {
