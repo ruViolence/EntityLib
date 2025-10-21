@@ -56,16 +56,17 @@ public class Metadata {
         final EntityData<?> entry = new EntityData<>(index, dataType, value);
         this.metadataMap.put(index, entry);
 
-        final Optional<EntityLibAPI<?>> optionalApi = EntityLib.getOptionalApi();
-        if (!optionalApi.isPresent()) return;
-        final WrapperEntity entity = optionalApi.get().getEntity(entityId);
-        if (entity == null || !entity.isSpawned()) return; // Not EntityLib entity then, the user must send the packet manually. OR not spawned.
         if (!this.notifyAboutChanges) {
             synchronized (this.notNotifiedChanges) {
                 this.notNotifiedChanges.put(index, entry);
             }
         }
         else {
+            final Optional<EntityLibAPI<?>> optionalApi = EntityLib.getOptionalApi();
+            if (!optionalApi.isPresent()) return;
+            final WrapperEntity entity = optionalApi.get().getEntity(entityId);
+            if (entity == null || !entity.isSpawned())
+                return; // Not EntityLib entity then, the user must send the packet manually. OR not spawned.
             entity.sendPacketToViewers(createPacket());
         }
     }
